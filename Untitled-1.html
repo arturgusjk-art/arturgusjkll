@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <title>Mans pirmais projekts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Mana tīmekļa lapa</h1>
+</header>
+
+<main>
+    <p>
+        Šis ir fragments no Wikipedia raksta par <strong>HTML</strong>.
+        HTML (HyperText Markup Language) ir standarta iezīmēšanas valoda,
+        ko izmanto tīmekļa lapu izveidei.
+    </p>
+
+    <p>
+        Lasīt vairāk:
+        <a href="https://en.wikipedia.org/wiki/HTML" target="_blank">
+            https://en.wikipedia.org/wiki/HTML
+        </a>
+    </p>
+
+    <button>Spied mani</button>
+</main>
+
+<footer>
+    <p>© 2026 Mans projekts</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+<form id="myForm">
+  <label>Vārds:</label>
+  <input type="text" id="name">
+
+  <label>E-pasts:</label>
+  <input type="text" id="email">
+
+  <button type="submit">Iesniegt</button>
+
+  <p id="errorMsg" style="color:red;"></p>
+</form>
+<script>
+document.getElementById("myForm").addEventListener("submit", function(event) {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let errorMsg = document.getElementById("errorMsg");
+
+    errorMsg.textContent = ""; // notīra vecās kļūdas
+
+    // Pārbauda, vai lauki nav tukši
+    if (name === "" || email === "") {
+        errorMsg.textContent = "Lūdzu aizpildiet visus laukus!";
+        event.preventDefault();
+        return;
+    }
+
+    // Pārbauda, vai vārds nesatur ciparus
+    if (!/^[A-Za-zĀ-ž\s]+$/.test(name)) {
+        errorMsg.textContent = "Vārdā drīkst būt tikai burti!";
+        event.preventDefault();
+        return;
+    }
+
+    // Pārbauda e-pasta formātu
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailPattern.test(email)) {
+        errorMsg.textContent = "Nepareizs e-pasta formāts!";
+        event.preventDefault();
+        return;
+    }
+});
+</script>
